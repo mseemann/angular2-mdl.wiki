@@ -1,6 +1,9 @@
 
-    import { DISABLE_NATIVE_VALIDITY_CHECKING } from '../components/textfield/mdl-textfield.component';
+    
+```typescript
+import { DISABLE_NATIVE_VALIDITY_CHECKING } from 'angular2-mdl';
 
-    providers:[
-        {provide: DISABLE_NATIVE_VALIDITY_CHECKING, useValue: true}
-    ]
+providers:[
+    {provide: DISABLE_NATIVE_VALIDITY_CHECKING, useValue: true}
+]
+```
