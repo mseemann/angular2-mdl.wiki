@@ -8,7 +8,7 @@ Insert the dialog-outlet element as the last child of the body element and start
 <html>
   <head>...</head>
   <body>
-    <app-root></app-root>
+    <app-root>...</app-root>
     <dialog-outlet></dialog-outlet>
   </body>
 </html>
