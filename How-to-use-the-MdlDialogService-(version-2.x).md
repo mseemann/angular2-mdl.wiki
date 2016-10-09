@@ -18,4 +18,13 @@ Insert the dialog-outlet element as the last child of the body element and start
 
 ##Imperative Usage
 
+###Alert
+
+###Confirm
+
+###Options Dialog
+
+###Custom Dialog
+- providers
+
 ##Declarative Usage
