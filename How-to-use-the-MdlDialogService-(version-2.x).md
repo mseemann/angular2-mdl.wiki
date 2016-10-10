@@ -110,7 +110,7 @@ export class LoginModule {}
 
 In this case you add your dialog `Component` in the `declarations` property and in the `entryComponents` property. (The `LoginService` is used for the business logic.)
 
-The 'LoginComponent' looks as follow (a little bit shortened):
+The `LoginComponent` looks as follow (a little bit shortened):
 
 ```TypeScript
 @Component({
@@ -171,7 +171,7 @@ The html looks as follow:
 </form>
 ```
 
-As you can see there are no interface the `LoginDialogComponent` must implement or extend from. It's just a plain angular `Component`. Is this is all done you can show your `LoginDialog`:
+As you can see there are no interface the `LoginDialogComponent` must implement or any other dependencies. It's just a plain angular `Component`. Is this is all done you can show your `LoginDialog`:
 
 ```TypeScript
 let pDialog = this.dialogService.showCustomDialog({
@@ -188,3 +188,43 @@ As you can see, it is possible to define an array of providers. These providers 
 
 
 ##Declarative Usage
+
+If you don't want to write TypeScript code to show dialogs you can use the declarative version - e.g `mdl-alert` and `mdl-dialog`.
+
+###mdl-alert
+The `mdl-dialog` component let's you define an alert within your html templates:
+
+```html
+<button
+  mdl-button mdl-button-type="raised" mdl-colored="accent"
+  mdl-ripple (click)="alert.show()">Show Alert</button>
+
+<mdl-alert
+  #alert="mdlAlert"
+  message="This is a <em class='mdl-color-text--primary'>simple</em> Alert"
+  okText="Got it!"
+  (confirmed)="alertConfirmd()"></mdl-alert>
+```
+If the user clicks the `Got it!` button teh event `confirmed` fires.
+
+###mdl-dialog
+The `mld-dialog` component let you define a custom dialog in you html. This is somewhat like the `Custom Dialog` from above. But you don't need to create a `Component`:
+
+```html
+<button
+    mdl-button mdl-button-type="raised" mdl-colored="primary"
+    mdl-ripple (click)="editUserDialog.show()">Edit User Dialog</button>
+
+<mdl-dialog #editUserDialog [mdl-modal]="false" (show)="onDialogShow($event)" (hide)="onDialogHide()">
+  <h3 class="mdl-dialog__title">Edit User</h3>
+  <div class="mdl-dialog__content">
+    <mdl-textfield type="text" label="Username" [(ngModel)]="editedUsername" floating-label autofocus></mdl-textfield>
+  </div>
+  <div class="mdl-dialog__actions">
+    <button mdl-button (click)="saveUser()" mdl-button-type="raised" mdl-colored="primary" mdl-ripple>Save</button>
+    <button mdl-button (click)="editUserDialog.close()" mdl-button-type="raised" mdl-ripple>Cancel</button>
+  </div>
+</mdl-dialog>
+```
+
+The `mdl-dialog`component can be modal or not modal (`mdl-modal` attribute) and fires the events `show`and `hide`if the dialog get's visible or hidden.
