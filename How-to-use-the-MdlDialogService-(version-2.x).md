@@ -23,8 +23,21 @@ The dialog implementation did not touch the dom directly (for example `document.
 If you are using the `showCustomDialog` function of the `MdlDialogService` make sure that the `Component` you are use is defined as an `EntryComponent`. This means it must be part of the `entryComponents`property of an `NgModule` 
 
 ##Imperative Usage
+Imperative usage means that you are using the `MdlDialogService`and create your dialogs from your TypeScript code. There are some built-in Dialogs which can be used by a simple API:
 
 ###Alert
+
+```TypeScript
+let result = this.dialogService.alert('This is a simple Alert');
+result.subscribe( () => console.log('alert closed') );
+```
+
+The complete function signature is:
+
+```TypeScript
+alert(alertMessage: string, okText = 'Ok', title?: string): Observable<void>
+```
+An `Alert` is always displayed as a modal dialog. The `alertMessage` can be a simple text or html. As you can see the title is optional.
 
 ###Confirm
 
