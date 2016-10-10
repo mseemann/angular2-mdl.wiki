@@ -1,5 +1,7 @@
 #The Mdl Dialogs
 
+![mdl-dialog](https://raw.githubusercontent.com/mseemann/angular2-mdl/master/public/mdl-dialog.png =250x)
+
 ##TL;DR
 
 Insert the `dialog-outlet` element as the last child of the `body` element and start using the imperative and declarative dialogs.
