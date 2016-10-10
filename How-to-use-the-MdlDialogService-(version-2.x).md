@@ -2,7 +2,7 @@
 
 ##TL;DR
 
-Insert the dialog-outlet element as the last child of the body element and start using the imperative and declarative dialogs.
+Insert the `dialog-outlet` element as the last child of the `body` element and start using the imperative and declarative dialogs.
 
 ```html
 <html>
@@ -15,6 +15,12 @@ Insert the dialog-outlet element as the last child of the body element and start
 ```
 
 ##Prerequisites
+The dialog implementation did not touch the dom directly (for example `document.body.appendChild` or something like this)! To got this working every dialog needs an instance of a `ViewContainerRef` where the dialog dom can be attached to. There are different ways how you can provide an instance of a `ViewContainerRef`:
+* place the component `dialog-outlet` next to the body element of your html file (as seen above)
+* place the component `dialog-outlet` anywhere as a child of your root-app element. But be aware that the dialogs and the dialog backdrop may not cover your whole html page and the z-index may not work.
+* If you already have an instance of a `ViewContainerRef` you can inject the `MdlDialogOutletService` and call `setDefaultViewContainerRef` to tell the dialogs where they should be attached.
+
+If you are using the `showCustomDialog` function of the `MdlDialogService` make sure that the `Component` you are use is defined as an `EntryComponent`. This means it must be part of the `entryComponents`property of an `NgModule` 
 
 ##Imperative Usage
 
