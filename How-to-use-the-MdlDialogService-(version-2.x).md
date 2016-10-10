@@ -61,8 +61,39 @@ A `Confirm`is always displayed as a modal dialog. The `question` can be a simple
 
 
 ###Dialog with actions
+The `Alert` and `Confirm` dialog are just a special case of a more general prebuilt dialog:
 
-TODO
+```TypeScript
+let pDialog = this.dialogService.showDialog({
+      title: 'Your choice?',
+      message: 'What drink do you prefer to your meal?',
+      actions: [
+        {
+          handler: () => { console.log('Coke'); },
+          text: 'One Coke' ,
+          isClosingAction: true
+        },
+        {
+          handler: () => { console.log('Vine'); },
+          text: 'A bottle of vine'
+        },
+        {
+          handler: () => { console.log('Beer'); },
+          text: 'A pint of beer'
+        }
+      ],
+      fullWidthAction: true,
+      isModal: false
+    });
+    pDialog.then( (dialogReference) => console.log('dialog visible', dialogReference) );
+```
+
+The complete function signature is:
+```TypeScript
+ showDialog(config: IMdlSimpleDialogConfiguration): Promise<MdlDialogReference> 
+```
+
+ The parameter of the `showDialog` function is an instance of the `IMdlSimpleDialogConfiguration` interface. If the dialog is shown the promise get`s resolved with a reference to the dialog. You can use this reference to hide the dialog or to get informed if the dialog has been closed.
 
 ###Custom Dialog
 
