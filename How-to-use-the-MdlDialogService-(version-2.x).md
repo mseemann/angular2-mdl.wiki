@@ -85,18 +85,106 @@ let pDialog = this.dialogService.showDialog({
       fullWidthAction: true,
       isModal: false
     });
-    pDialog.then( (dialogReference) => console.log('dialog visible', dialogReference) );
+    pDialog.subscribe( (dialogReference) => console.log('dialog visible', dialogReference) );
 ```
 
 The complete function signature is:
 ```TypeScript
- showDialog(config: IMdlSimpleDialogConfiguration): Promise<MdlDialogReference> 
+ showDialog(config: IMdlSimpleDialogConfiguration): Observable<MdlDialogReference> 
 ```
 
- The parameter of the `showDialog` function is an instance of the `IMdlSimpleDialogConfiguration` interface. If the dialog is shown the promise get`s resolved with a reference to the dialog. You can use this reference to hide the dialog or to get informed if the dialog has been closed.
+ The parameter of the `showDialog` function is an instance of the `IMdlSimpleDialogConfiguration` interface. If the dialog is shown the `Observable` get fired with a reference to the dialog. You can use this reference to hide the dialog or to be informed if the dialog has been closed.
 
 ###Custom Dialog
+The `Custom Dialog` is the most powerful version of a dialog. angular2-mdl is responsible for showing and hiding the dialog, the backdrop and runs the animations. The whole content of the dialog is up to you. To create a `Custom Dialog` you need to provide a angular `Component`. The only requirement for such a `Component` is that the `Component` is defined as `EntryComponent` - e.g. you put the `Component` in the `entryComponents` property of an `NgModule`. Suppose we want to create a `LoginComponent` that is defined in a reusable `LoginModule` module:
 
-- providers
+```TypeScript
+@NgModule({
+  imports: [MdlModule, CommonModule, ReactiveFormsModule],
+  declarations: [LoginDialogComponent],
+  entryComponents: [LoginDialogComponent],
+  providers: [LoginService]
+})
+export class LoginModule {}
+```
+
+In this case you add your dialog `Component` in the `declarations` property and in the `entryComponents` property. (The `LoginService` is used for the business logic.)
+
+The 'LoginComponent' looks as follow (a little bit shortened):
+
+```TypeScript
+@Component({
+  selector: 'login-dialog',
+  templateUrl: 'login-dialog.component.html'
+})
+export class LoginDialogComponent implements OnInit {
+  public form: FormGroup;
+  public username = new FormControl('',  Validators.required);
+  public password = new FormControl('', Validators.required);
+
+  constructor(
+    private dialog: MdlDialogReference,
+    private fb: FormBuilder,
+    private loginService: LoginService,
+    @Inject( TEST_VALUE) testValue: string) {
+  }
+
+  public ngOnInit() {
+    this.form = this.fb.group({
+      'username':  this.username,
+      'password':   this.password
+    });
+  }
+
+  public login() {
+    // do the business logic
+  }
+
+  @HostListener('keydown.esc')
+  public onEsc(): void {
+    this.dialog.hide();
+  }
+}
+```
+
+The html looks as follow:
+
+```html
+<form [formGroup]="form">
+
+  <h3 class="mdl-dialog__title">App Login</h3>
+
+  <div class="mdl-dialog__content">
+    <mdl-textfield  type="text" label="Username" formControlName="username" floating-label></mdl-textfield>
+    <br/>
+    <mdl-textfield type="password" label="Password" formControlName="password" floating-label></mdl-textfield>
+  </div>
+
+  <div class="mdl-dialog__actions">
+    <button
+      type="button"
+      mdl-button (click)="login()"
+      [disabled]="!form.valid"
+      mdl-button-type="raised"
+      mdl-colored="primary" mdl-ripple>Login</button>
+  </div>
+</form>
+```
+
+As you can see there are no interface the `LoginDialogComponent` must implement or extend from. It's just a plain angular `Component`. Is this is all done you can show your `LoginDialog`:
+
+```TypeScript
+let pDialog = this.dialogService.showCustomDialog({
+   component: LoginDialogComponent,
+   providers: [{provide: TEST_VALUE, useValue: 'Just an example'}],
+   isModal: true
+});
+pDialog.subscribe( (dialogReference: MdlDialogReference) => {
+   console.log('dialog visible', dialogReference);
+});
+```
+
+As you can see, it is possible to define an array of providers. These providers will be injected in the `CustomDialog-Component`. An instance of the `MdlDialogReference` is also injected into the `Component`. With this `MdlDialogReference` you are able to subscribe to a close-event or call `hide` from within the dialog.
+
 
 ##Declarative Usage
