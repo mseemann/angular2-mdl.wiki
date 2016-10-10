@@ -41,9 +41,31 @@ An `Alert` is always displayed as a modal dialog. The `alertMessage` can be a si
 
 ###Confirm
 
-###Options Dialog
+```TypeScript
+let result = this.dialogService.confirm('Would you like a mug of coffee?', 'No', 'Yes');
+    result.subscribe( () => {
+        console.log('confirmed');
+      },
+      (err: any) => {
+        console.log('declined');
+      }
+    );
+````
+The complete function signature is:
+
+```TypeScript
+  public confirm(question: string, declineText = 'Cancel', confirmText = 'Ok'): Observable<void>
+```
+
+A `Confirm`is always displayed as a modal dialog. The `question` can be a simple text or html.
+
+
+###Dialog with actions
+
+TODO
 
 ###Custom Dialog
+
 - providers
 
 ##Declarative Usage
