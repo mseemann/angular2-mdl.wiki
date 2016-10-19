@@ -3,7 +3,7 @@
 ![mdl-dialog](https://raw.githubusercontent.com/mseemann/angular2-mdl/master/public/mdl-dialog.png)
 
 ##Bug found :(
-Unfortunately there is a bug that breaks the back navigation. If you hit this problem please use the following workaround:
+Unfortunately there is a bug (see https://github.com/angular/angular/issues/12282) that breaks the back navigation. If you hit this problem please use the following workaround:
 - remove all`dialog-outlet` element from your html
 - add this code snippet to your root-app-component - this is the your bootstrap component:
 
